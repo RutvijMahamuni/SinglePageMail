@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <!-- Bootstrap CSS attached below -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <style>
+      .banner {
+        height: 70vh;
+      }
+
+      .custom-border {
+        border: 1px solid grey;
+        border-radius: 30px;
+        height: 40px;
+        font-size: 22px;
+        padding-left: 20px;
+      }
+
+      .text-area {
+        display: block;
+        height: 30vh;
+      }
+    </style>
+    <!-- EmailJS attached below -->
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <div class="banner border border-primary rounded mb-4"></div>
+
+      <div class="form border border-secondary rounded px-5 py-4">
+        <form id="speaker-data" class="form-inline">
+          <div class="row">
+            <div
+              class="col-12 d-flex flex-column justify-content-around align-content-center"
+            >
+              <p class="text-left">Full Name</p>
+              <input
+                type="text"
+                id="name"
+                placeholder=""
+                class="d-block w-100 custom-border"
+              />
+            </div>
+          </div>
+          <div class="row mt-5">
+            <div
+              class="col-md-6 d-flex flex-column justify-content-around align-content-center"
+            >
+              <p>Designation</p>
+              <input type="text" id="designation" class="custom-border" />
+            </div>
+            <div
+              class="col-md-6 d-flex flex-column justify-content-around align-content-center"
+            >
+              <p>Current Company Name</p>
+              <input type="text" id="compName" class="custom-border" />
+            </div>
+          </div>
+          <div class="row mt-5">
+            <div
+              class="col-md-6 d-flex flex-column justify-content-around align-content-center"
+            >
+              <p>Previous Companies <small>(if any)</small></p>
+              <input type="text" id="prevComp" class="custom-border" />
+            </div>
+            <div
+              class="col-md-6 d-flex flex-column justify-content-around align-content-center"
+            >
+              <p>Total Years of Experience</p>
+              <input type="number" id="expYears" class="custom-border" />
+            </div>
+          </div>
+          <div class="row mt-5">
+            <div
+              class="col-md-6 d-flex flex-column justify-content-around align-content-center"
+            >
+              <p>
+                Key Expertise/Domains (e.g. HR/ Tech Recruitment/ Development,
+                etc)
+              </p>
+              <input type="text" id="domains" class="custom-border" />
+            </div>
+            <div
+              class="col-md-6 d-flex flex-column justify-content-around align-content-center"
+            >
+              <p>Certifications/Awards/Recognitions <small>(if any)</small></p>
+              <input type="text" id="recognitions" class="custom-border" />
+            </div>
+          </div>
+          <div class="row mt-5">
+            <div
+              class="col-md-6 d-flex flex-column justify-content-center align-content-center"
+            >
+              <p>Upload Google Drive link for a professional photo</p>
+              <input type="text" id="photoLink" class="custom-border" />
+              <small>⚠️ Make sure the link is shared publicly.</small>
+            </div>
+            <div
+              class="col-md-6 d-flex flex-column justify-content-around align-content-center"
+            >
+              <p>Short introduction/bio of the speaker</p>
+              <textarea
+                id="shortIntro"
+                class="custom-border text-area"
+              ></textarea>
+            </div>
+          </div>
+          <div class="row mt-5">
+            <div class="col-md-6">
+              <button
+                type="submit"
+                class="btn-block w-100 custom-border btn btn-success"
+                style="font-size: 16px"
+              >
+                Submit
+              </button>
+            </div>
+            <div class="col-md-6">
+              <button
+                type="reset"
+                class="btn-block w-100 custom-border btn btn-danger"
+                style="font-size: 16px"
+              >
+                Clear
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+    <!-- Bootstrap JS attached below -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script>
+      (function () {
+        // Initialize EmailJS with your public key
+        emailjs.init("Z4vjqQ8H-fXs_rAaa");
+      })();
+
+      document
+        .getElementById("speaker-data")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          const params = {
+            /*from_name: document.getElementById("name").value,
+            email_id: document.getElementById("email").value,
+            message: document.getElementById("message").value,
+            file_link: document.getElementById("file_link").value,*/
+            name: document.getElementById("name").value,
+            post: document.getElementById("designation").value,
+            company: document.getElementById("compName").value,
+            prevComps: document.getElementById("prevComp").value,
+            yoe: document.getElementById("expYears").value,
+            expertise: document.getElementById("domains").value,
+            certifications: document.getElementById("recognitions").value,
+            photo: document.getElementById("photoLink").value,
+            speakerIntro: document.getElementById("shortIntro").value,
+          };
+
+          emailjs.send("service_zxtf6kv", "template_a2av9mu", params).then(
+            function (response) {
+              alert("✅ Message sent with file link!");
+              document.getElementById("speaker-data").reset();
+            },
+            function (error) {
+              alert("❌ Failed to send. Error: " + JSON.stringify(error));
+            }
+          );
+        });
+
+      // Function to open PDF
+      function openPDF() {
+        // Replace with your actual PDF file path
+        window.open("./assets/SpeedUp_InfoTech_Company_Profile.pdf", "_blank");
+      }
+    </script>
+  </body>
+</html>
